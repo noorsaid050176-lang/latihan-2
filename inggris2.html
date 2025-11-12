@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Urutkan Kata Bahasa Inggris</title>
+  <style>
+    body {
+      background-color: #013220; /* hijau tua */
+      color: white;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    h1 {
+      color: #b0f2b4;
+    }
+
+    #wordBank, #dropArea {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      background-color: #024c2a;
+      padding: 15px;
+      border-radius: 10px;
+      min-height: 80px;
+      width: 80%;
+      margin-bottom: 15px;
+    }
+
+    .word {
+      background-color: #026440;
+      color: white;
+      padding: 10px 15px;
+      margin: 5px;
+      border-radius: 8px;
+      cursor: grab;
+      user-select: none;
+    }
+
+    .word:active {
+      cursor: grabbing;
+    }
+
+    #hasilBtn {
+      background-color: #04AA6D;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    #hasilBtn:hover {
+      background-color: #039f65;
+    }
+
+    #feedback {
+      margin-top: 15px;
+      font-weight: bold;
+      color: #ffff99;
+    }
+  </style>
+</head>
+<body>
+  <h1>Urutkan Kata Bahasa Inggris</h1>
+  <p>Seret kata di bawah ini ke area teks untuk menyusun kalimat yang benar.</p>
+
+  <div id="wordBank"></div>
+  <textarea id="dropArea" placeholder="Tarik kata-kata ke sini..." readonly></textarea>
+  <button id="hasilBtn">Hasil</button>
+  <div id="feedback"></div>
+
+  <script>
+    const correctAnswer = "I-am-going-to-the-market";
+    const words = ["I", "am", "going", "to", "the", "market"];
+
+    function shuffle(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a
